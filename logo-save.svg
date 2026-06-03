@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" role="img" aria-label="SAVE Water Solutions">
+  <defs>
+    <linearGradient id="blueDropA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3FA0D8"/>
+      <stop offset="1" stop-color="#1E6FB0"/>
+    </linearGradient>
+    <linearGradient id="blueDropB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E86C5"/>
+      <stop offset="1" stop-color="#0E5390"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wordmark SAVE -->
+  <text x="0" y="158" font-family="Arial, Helvetica, sans-serif" font-weight="800"
+        font-size="170" letter-spacing="-4" fill="#2E5CA6">SAVE</text>
+
+  <!-- Tagline -->
+  <text x="138" y="212" font-family="Arial, Helvetica, sans-serif" font-weight="400"
+        font-size="46" letter-spacing="2" fill="#7C7C7C">Water Solutions</text>
+
+  <!-- Gota / chama verde + azul (à direita) -->
+  <g transform="translate(486,8)">
+    <!-- chama verde (atrás, à esquerda) -->
+    <path d="M58 2 C 90 48, 96 92, 70 132 C 52 160, 14 156, 6 120 C 0 92, 18 50, 58 2 Z"
+          fill="#6FBF73"/>
+    <!-- recorte branco interno na verde -->
+    <path d="M58 30 C 80 64, 84 96, 64 126 C 52 144, 28 142, 24 120 C 22 98, 34 62, 58 30 Z"
+          fill="#FFFFFF" opacity="0.92"/>
+    <!-- gota azul (frente, à direita) -->
+    <path d="M86 30 C 114 70, 118 108, 96 142 C 80 166, 44 164, 38 132 C 33 106, 50 70, 86 30 Z"
+          fill="url(#blueDropA)"/>
+    <!-- realce claro na gota azul -->
+    <path d="M86 56 C 106 86, 108 116, 92 142 C 82 158, 60 158, 56 138 C 53 118, 64 86, 86 56 Z"
+          fill="#FFFFFF" opacity="0.18"/>
+    <!-- gota inferior arredondada (azul escuro) -->
+    <path d="M86 96 C 104 116, 104 140, 86 152 C 70 162, 52 152, 52 134 C 52 116, 66 104, 86 96 Z"
+          fill="url(#blueDropB)"/>
+  </g>
+</svg>

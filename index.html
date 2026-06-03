@@ -2,8 +2,18 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>CRM SAVE Water Solutions - Gestão de Propostas</title>
+    <meta name="description" content="CRM SAVE Water Solutions — gestão de propostas comerciais de tratamento de água.">
+    <!-- ── PWA (instalável na tela inicial do celular) ── -->
+    <meta name="theme-color" content="#1B4F8A">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CRM SAVE">
+    <meta name="mobile-web-app-capable" content="yes">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1501,6 +1511,105 @@
         .admin-wide-modal { max-width: 820px; width: 95vw; }
         #nu-error { font-size: 12px; min-height: 16px; margin-top: 6px; }
 
+        .header-logo { display: block; }
+
+        /* ════════════════════════════════════════════════════════════
+           MOBILE-FIRST / PWA  — adaptação para uso no celular (campo)
+           Reaproveita os botões .tab-btn existentes (mesmo data-tab/JS).
+           ════════════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            /* Evita zoom automático do iOS em inputs (precisa ser >=16px) */
+            input, select, textarea {
+                font-size: 16px !important;
+                min-height: 44px;
+            }
+            textarea { min-height: 88px; }
+
+            /* Alvos de toque maiores e botões confortáveis */
+            .btn, .login-btn, button {
+                min-height: 44px;
+            }
+            .btn-group { flex-wrap: wrap; gap: 8px; }
+            .btn-group .btn { flex: 1 1 45%; justify-content: center; }
+
+            /* Cabeçalho compacto */
+            .header { padding: 12px 14px; gap: 8px; }
+            .header-logo { height: 38px !important; }
+            .content { padding: 14px; border-radius: 10px; }
+            .container { padding: 8px; padding-bottom: 84px; } /* espaço p/ bottom nav */
+
+            /* ─── Bottom navigation fixa (mobile) ─── */
+            .tab-bar {
+                position: fixed;
+                left: 0; right: 0; bottom: 0;
+                margin: 0;
+                border-radius: 0;
+                padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+                gap: 2px;
+                background: #ffffff;
+                box-shadow: 0 -2px 12px rgba(0,0,0,0.12);
+                z-index: 300;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                justify-content: flex-start;
+            }
+            .tab-bar::-webkit-scrollbar { display: none; }
+            .tab-btn {
+                flex: 0 0 auto;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 64px;
+                max-width: 86px;
+                padding: 6px 6px;
+                font-size: 10px;
+                line-height: 1.15;
+                text-align: center;
+                background: transparent;
+                color: var(--secondary);
+                border-radius: 10px;
+                white-space: normal;
+                overflow: hidden;
+            }
+            .tab-btn.active { background: #EAF2FB; color: var(--primary); }
+            .tab-btn:hover { background: #F1F5F9; }
+
+            /* Modais ocupam quase toda a tela no celular */
+            .modal-content {
+                width: 96vw !important;
+                max-width: 96vw !important;
+                max-height: 92vh;
+                margin: 4vh auto;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Formulários em coluna única */
+            .form-row, .form-grid, .calc-grid-3, .calc-grid-2,
+            .edit-prop-grid, .proposal-client-grid, .dt-row2, .dt-row3 {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Tabelas largas: rolagem horizontal suave em vez de quebrar a tela */
+            .content table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Busca em coluna única, campos largos */
+            .search-box { flex-direction: column; }
+            .search-box input, .search-box select { width: 100%; min-width: 0; }
+
+            /* Login confortável no celular */
+            #login-screen .login-card { width: 92vw; max-width: 400px; }
+        }
+
+        /* Em telas muito pequenas, esconde o texto longo das abas deixando o ícone */
+        @media (max-width: 360px) {
+            .tab-btn { min-width: 56px; font-size: 9px; }
+        }
     </style>
 </head>
 <body>
@@ -1584,12 +1693,7 @@
     <div id="login-screen">
         <div class="login-card">
             <div class="login-logo">
-                <svg width="140" height="52" viewBox="0 0 140 52" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 5 C20 5 9 20 9 29 C9 37 14 43 20 43 C26 43 31 37 31 29 C31 20 20 5 20 5Z" fill="#1B4F8A"/>
-                    <path d="M20 11 C20 11 12 23 12 29 C12 36 15.5 41 20 41 C24.5 41 28 36 28 29 C28 23 20 11 20 11Z" fill="#3B9DD8"/>
-                    <text x="38" y="31" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#1B4F8A" letter-spacing="3">SAVE</text>
-                    <text x="39" y="44" font-family="system-ui,sans-serif" font-size="8" fill="#6C757D" letter-spacing="2">WATER SOLUTIONS</text>
-                </svg>
+                <img src="logo-save.svg" alt="SAVE Water Solutions" width="220" style="max-width:80%;height:auto;">
             </div>
             <div class="login-title">CRM SAVE</div>
             <div class="login-sub">Gestão de Propostas e Pipeline de Vendas</div>
@@ -1641,16 +1745,7 @@
 
     <div class="container">
         <div class="header">
-            <svg width="160" height="60" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-                <!-- Gota d'água -->
-                <path d="M22 8 C22 8 10 24 10 33 C10 42 15.5 48 22 48 C28.5 48 34 42 34 33 C34 24 22 8 22 8Z" fill="#1B4F8A"/>
-                <path d="M22 14 C22 14 13 27 13 34 C13 41 17 46 22 46 C27 46 31 41 31 34 C31 27 22 14 22 14Z" fill="#3B9DD8"/>
-                <ellipse cx="18" cy="30" rx="3" ry="5" fill="rgba(255,255,255,0.4)" transform="rotate(-20 18 30)"/>
-                <!-- Texto SAVE -->
-                <text x="42" y="36" font-family="system-ui,-apple-system,sans-serif" font-size="26" font-weight="800" fill="#1B4F8A" letter-spacing="3">SAVE</text>
-                <!-- Texto Water Solutions -->
-                <text x="43" y="50" font-family="system-ui,-apple-system,sans-serif" font-size="9" font-weight="400" fill="#6C757D" letter-spacing="1.5">WATER SOLUTIONS</text>
-            </svg>
+            <img src="logo-save.svg" alt="SAVE Water Solutions" class="header-logo" style="height:48px;width:auto;flex-shrink:0;">
             <div class="header-content">
                 <h1>CRM SAVE Water Solutions</h1>
                 <p>Sistema de Gestão de Propostas e Pipeline de Vendas</p>
@@ -2181,7 +2276,7 @@
                     </div>
                     <div class="dash-kpi">
                         <div class="dash-kpi-val" id="dash-kpi-receita" style="color:#059669;">—</div>
-                        <div class="dash-kpi-lbl">Receita Aprovada</div>
+                        <div class="dash-kpi-lbl">Receita Mensal (MRR)</div>
                         <div class="dash-kpi-sub" id="dash-kpi-receita-sub"></div>
                     </div>
                     <div class="dash-kpi">
@@ -4027,6 +4122,7 @@
           <button class="calc-tab-btn" onclick="calcTratamento.switchTab('eta',this)">🏭 ETA</button>
           <button class="calc-tab-btn" onclick="calcTratamento.switchTab('cloracao',this)">🧪 Cloração</button>
           <button class="calc-tab-btn" onclick="calcTratamento.switchTab('caldeira',this)">🔥 Caldeira</button>
+          <button class="calc-tab-btn" onclick="calcTratamento.switchTab('desengraxe',this)">🧽 Desengraxe / Passivação</button>
         </div>
 
         <!-- ===== TORRE ===== -->
@@ -4134,9 +4230,9 @@
           <div class="calc-section">
             <div class="calc-section-title">🔧 Serviço</div>
             <div class="calc-grid-3">
-              <div class="calc-field"><label>Custo serviço/visitas (R$/mês)</label><input type="number" id="c-clor-servico" value="300" step="50" oninput="calcTratamento.calc()"></div>
-              <div class="calc-field"><label>Comodato (R$/mês)</label><input type="number" id="c-clor-comodato" value="80" step="10" oninput="calcTratamento.calc()"></div>
-              <div class="calc-field"><label>Margem de venda (%)</label><input type="number" id="c-clor-margem" value="40" min="0" max="100" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Custo serviço/visitas (R$/mês)</label><input type="number" id="c-cloracao-servico" value="300" step="50" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Comodato (R$/mês)</label><input type="number" id="c-cloracao-comodato" value="80" step="10" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Margem de venda (%)</label><input type="number" id="c-cloracao-margem" value="40" min="0" max="100" oninput="calcTratamento.calc()"></div>
             </div>
           </div>
         </div>
@@ -4162,9 +4258,44 @@
           <div class="calc-section">
             <div class="calc-section-title">🔧 Serviço</div>
             <div class="calc-grid-3">
-              <div class="calc-field"><label>Custo serviço/visitas (R$/mês)</label><input type="number" id="c-cald-servico" value="500" step="50" oninput="calcTratamento.calc()"></div>
-              <div class="calc-field"><label>Comodato (R$/mês)</label><input type="number" id="c-cald-comodato" value="0" step="10" oninput="calcTratamento.calc()"></div>
-              <div class="calc-field"><label>Margem de venda (%)</label><input type="number" id="c-cald-margem" value="35" min="0" max="100" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Custo serviço/visitas (R$/mês)</label><input type="number" id="c-caldeira-servico" value="500" step="50" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Comodato (R$/mês)</label><input type="number" id="c-caldeira-comodato" value="0" step="10" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Margem de venda (%)</label><input type="number" id="c-caldeira-margem" value="35" min="0" max="100" oninput="calcTratamento.calc()"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== DESENGRAXE E PASSIVAÇÃO (serviço pontual / one-shot) ===== -->
+        <div id="calc-tab-desengraxe" class="calc-tab-content">
+          <div class="calc-section">
+            <div class="calc-section-title">⚙️ Parâmetros do Sistema</div>
+            <div class="calc-grid-3">
+              <div class="calc-field"><label>Volume do sistema (m³)</label><input type="number" id="c-deseng-volume" value="45" step="1" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Tipo de sistema</label>
+                <select id="c-deseng-tipo" oninput="calcTratamento.calc()" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:6px;font-size:13px;">
+                  <option value="gelada">Água Gelada (fechado)</option>
+                  <option value="condensacao">Água de Condensação</option>
+                  <option value="ambos">Ambos (gelada + condensação)</option>
+                </select>
+              </div>
+              <div class="calc-field"><label>Nº de equipamentos (chillers/condensadores)</label><input type="number" id="c-deseng-equip" value="3" min="1" step="1" oninput="calcTratamento.calc()"></div>
+            </div>
+            <p class="calc-nota">Serviço pontual (one-shot). Os valores abaixo são <strong>totais do serviço</strong>, não mensais.</p>
+          </div>
+          <div class="calc-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div class="calc-section-title" style="margin:0;">🧴 Produtos Químicos (dosagem única)</div>
+              <button type="button" onclick="calcTratamento.addRow('desengraxe')" style="background:#1B4F8A;color:white;border:none;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;">+ Adicionar Produto</button>
+            </div>
+            <div id="rows-desengraxe"></div>
+            <p class="calc-nota">Consumo total (kg) = Volume × ppm ÷ 1.000. Recomendado: Desengraxante 2.000–3.000 ppm · Nitrito (passivação) 1.000 ppm · Benzotriazol 50 ppm.</p>
+          </div>
+          <div class="calc-section">
+            <div class="calc-section-title">🔧 Mão de Obra e Acompanhamento</div>
+            <div class="calc-grid-3">
+              <div class="calc-field"><label>Custo serviço/acompanhamento (R$ total)</label><input type="number" id="c-desengraxe-servico" value="2500" step="100" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Deslocamento / análises (R$ total)</label><input type="number" id="c-desengraxe-comodato" value="500" step="50" oninput="calcTratamento.calc()"></div>
+              <div class="calc-field"><label>Margem de venda (%)</label><input type="number" id="c-desengraxe-margem" value="40" min="0" max="100" oninput="calcTratamento.calc()"></div>
             </div>
           </div>
         </div>
@@ -4241,12 +4372,13 @@
         eta:      [{n:'Sulfato de Alumínio', ppm:30}, {n:'Hipoclorito de Sódio', ppm:5}, {n:'Polímero Floculante', ppm:1}],
         cloracao: [{n:'Hipoclorito de Sódio', ppm:3}, {n:'Bicarbonato de Sódio', ppm:10}],
         caldeira: [{n:'PQ682 BETZDEARBORN – Dispersante+Fosfato', ppm:20}, {n:'IS1075 CORTROL – Sulfito', ppm:10}],
+        desengraxe: [{n:'SF5100 DEPOSITOL – Desengraxante', ppm:2500}, {n:'AF2051 FOAMTROL – Anti Espumante', ppm:50}, {n:'Nitrito de Sódio (puro)', ppm:1000}, {n:'AZ8100 INHIBITOR – Benzo 43%', ppm:50}],
       };
 
       let _activeTab = 'torre';
       let _targetKey = null;
       let _lastPreco = 0;
-      let _rowCounters = {torre:0, gelada:0, eta:0, cloracao:0, caldeira:0};
+      let _rowCounters = {torre:0, gelada:0, eta:0, cloracao:0, caldeira:0, desengraxe:0};
 
       const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
       const val = id => parseFloat(document.getElementById(id)?.value) || 0;
@@ -4363,6 +4495,9 @@
             consumo = val('c-clor-volume') * ppm / 1000;
           } else if (tab === 'caldeira') {
             consumo = val('c-cald-vazao') * val('c-cald-horas') * val('c-cald-dias') * ppm / 1000;
+          } else if (tab === 'desengraxe') {
+            // Serviço pontual: consumo único (kg) = Volume × ppm ÷ 1000 (sem componente mensal)
+            consumo = val('c-deseng-volume') * ppm / 1000;
           }
 
           const custo = consumo * preco;
@@ -4398,11 +4533,12 @@
       }
 
       function isTratamento(nome) {
-        return /(torre|resfria|condens|gelad|eta|esta.*trat|clora|cloro|potab|hipoclorito|caldeira)/i.test(nome);
+        return /(torre|resfria|condens|gelad|eta|esta.*trat|clora|cloro|potab|hipoclorito|caldeira|desengraxe|passiva|flushing)/i.test(nome);
       }
 
       function guessTab(nome) {
         const n = nome.toLowerCase();
+        if (/desengraxe|passiva|flushing|limpeza\s+quimica|limpeza\s+química/i.test(n)) return 'desengraxe';
         if (/gelad/i.test(n)) return 'gelada';
         if (/eta|esta.*trat|filtr/i.test(n)) return 'eta';
         if (/clora|cloro|potab|hipoclorito/i.test(n)) return 'cloracao';
@@ -4424,7 +4560,7 @@
           _targetKey = serviceKey;
           _activeTab = guessTab(serviceName);
           document.querySelectorAll('.calc-tab-btn').forEach((btn,i) => {
-            const tabs = ['torre','gelada','eta','cloracao','caldeira'];
+            const tabs = ['torre','gelada','eta','cloracao','caldeira','desengraxe'];
             btn.classList.toggle('active', tabs[i] === _activeTab);
           });
           document.querySelectorAll('.calc-tab-content').forEach(e => e.classList.remove('active'));
@@ -4433,7 +4569,7 @@
           document.getElementById('calc-apply-btn').disabled = true;
 
           // init all tabs if not done
-          ['torre','gelada','eta','cloracao','caldeira'].forEach(t => {
+          ['torre','gelada','eta','cloracao','caldeira','desengraxe'].forEach(t => {
             if(document.getElementById(`rows-${t}`) && document.getElementById(`rows-${t}`).childElementCount === 0) initRows(t);
           });
           document.getElementById('calc-tratamento-modal').style.display = 'block';
@@ -4463,17 +4599,12 @@
                 <button class="close" onclick="aiImport.close()">&times;</button>
             </div>
 
-            <!-- Chave API -->
-            <div style="margin-bottom:4px;">
-                <label style="font-size:13px;font-weight:600;color:#5B21B6;">Chave da API Anthropic (Claude):</label>
-                <div class="ai-api-row">
-                    <input type="password" id="ai-api-key" placeholder="sk-ant-..." autocomplete="off">
-                    <button class="btn btn-secondary" onclick="aiImport.toggleKey()" id="ai-key-toggle" title="Mostrar/ocultar">👁️</button>
-                    <button class="btn btn-secondary" onclick="aiImport.saveKey()" title="Salvar chave no navegador">💾 Salvar</button>
-                </div>
-                <p style="font-size:11px;color:#888;margin:0 0 10px;">
-                    Obtenha em <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>.
-                    A chave fica salva apenas no seu navegador.
+            <!-- Chave API agora vive no servidor (Secret ANTHROPIC_API_KEY no Supabase).
+                 Nenhum segredo é exposto/armazenado no navegador. -->
+            <div style="margin-bottom:8px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:8px;padding:10px 12px;">
+                <p style="font-size:12px;color:#5B21B6;margin:0;">
+                    🔒 A análise é feita com segurança no servidor (Supabase Edge Function).
+                    A chave da Anthropic fica protegida como <em>Secret</em> e nunca é exposta no navegador.
                 </p>
             </div>
 
@@ -4590,9 +4721,8 @@
                 document.getElementById('ai-confirm-btn').style.display = 'none';
                 setStatus('idle', '');
 
-                // restore saved key
-                const saved = localStorage.getItem('anthropic_api_key');
-                if (saved) document.getElementById('ai-api-key').value = saved;
+                // Segurança: a chave da Anthropic NÃO vive mais no navegador.
+                // A Edge Function usa o Secret ANTHROPIC_API_KEY no servidor.
 
                 const modal = document.getElementById('ai-import-modal');
                 modal.style.display = 'block';
@@ -4600,20 +4730,6 @@
 
             close() {
                 document.getElementById('ai-import-modal').style.display = 'none';
-            },
-
-            toggleKey() {
-                const inp = document.getElementById('ai-api-key');
-                inp.type = inp.type === 'password' ? 'text' : 'password';
-            },
-
-            saveKey() {
-                const key = document.getElementById('ai-api-key').value.trim();
-                if (key) {
-                    localStorage.setItem('anthropic_api_key', key);
-                    setStatus('success', '✅ Chave salva com sucesso!');
-                    setTimeout(() => setStatus('idle',''), 2000);
-                }
             },
 
             onFileSelected(input) {
@@ -4644,8 +4760,6 @@
             },
 
             async analyze() {
-                const apiKey = document.getElementById('ai-api-key').value.trim();
-                if (!apiKey) { setStatus('error', '❌ Informe a chave da API Anthropic.'); return; }
                 if (!_pdfBase64) { setStatus('error', '❌ Selecione um arquivo PDF.'); return; }
 
                 document.getElementById('ai-analyze-btn').disabled = true;
@@ -4658,8 +4772,9 @@
                     const _db = (typeof authModule !== 'undefined') ? authModule._dbClient() : null;
                     if (!_db) throw new Error('Sessão não autenticada. Faça login novamente.');
 
+                    // A chave NÃO é mais enviada pelo cliente — o servidor usa o Secret.
                     const { data: edgeResult, error: edgeError } = await _db.functions.invoke('analyze-proposal-pdf', {
-                        body: { pdf_base64: _pdfBase64, api_key: apiKey }
+                        body: { pdf_base64: _pdfBase64 }
                     });
 
                     if (edgeError) throw new Error(edgeError.message || 'Erro na Edge Function.');
@@ -6732,17 +6847,27 @@
       async function loadDashboard() {
         if (!_db) return;
 
+        // Status reais do banco (CHECK em propostas): rascunho, enviada, aprovada, rejeitada, revisao.
         const STATUS_COLORS = {
-          'Aprovada':   '#10B981',
-          'Enviada':    '#3B82F6',
-          'Em Análise': '#F59E0B',
-          'Rascunho':   '#9CA3AF',
-          'Recusada':   '#EF4444',
-          'Cancelada':  '#6B7280'
+          aprovada:  '#10B981',
+          enviada:   '#3B82F6',
+          revisao:   '#F59E0B',
+          rascunho:  '#9CA3AF',
+          rejeitada: '#EF4444'
+        };
+        const STATUS_LABELS = {
+          rascunho:  'Rascunho',
+          enviada:   'Enviada',
+          revisao:   'Em Revisão',
+          aprovada:  'Aprovada',
+          rejeitada: 'Rejeitada'
         };
 
         const periodDays = parseInt(document.getElementById('dash-period')?.value || '30', 10);
-        let query = _db.from('propostas').select('id, status, valor_mensal, created_at, perfis_usuario(nome)');
+        // valor_total guarda o valor MENSAL recorrente do contrato (ver padronização de receita).
+        // Usa nome_emissor (coluna texto) em vez de embed perfis_usuario — não há FK direta
+        // propostas→perfis_usuario, então o embed falharia e zeraria o dashboard.
+        let query = _db.from('propostas').select('id, status, valor_total, created_at, nome_emissor');
         if (periodDays > 0) {
           const since = new Date();
           since.setDate(since.getDate() - periodDays);
@@ -6753,8 +6878,8 @@
 
         const all = rows || [];
         const total = all.length;
-        const aprovadas = all.filter(r => r.status === 'Aprovada');
-        const receitaTotal = aprovadas.reduce((s, r) => s + (parseFloat(r.valor_mensal) || 0), 0);
+        const aprovadas = all.filter(r => r.status === 'aprovada');
+        const receitaTotal = aprovadas.reduce((s, r) => s + (parseFloat(r.valor_total) || 0), 0);
         const ticket = aprovadas.length ? receitaTotal / aprovadas.length : 0;
         const taxaConv = total ? (aprovadas.length / total) * 100 : 0;
 
@@ -6771,7 +6896,7 @@
         // Funil por status
         const statusCount = {};
         all.forEach(r => { statusCount[r.status] = (statusCount[r.status] || 0) + 1; });
-        const statusOrder = ['Rascunho','Em Análise','Enviada','Aprovada','Recusada','Cancelada'];
+        const statusOrder = ['rascunho','enviada','revisao','aprovada','rejeitada'];
         const maxCount = Math.max(...Object.values(statusCount), 1);
         const funilEl = document.getElementById('dash-funil');
         funilEl.innerHTML = statusOrder.filter(s => statusCount[s]).map(s => {
@@ -6779,7 +6904,7 @@
           const pct = Math.round((cnt / maxCount) * 100);
           const color = STATUS_COLORS[s] || '#9CA3AF';
           return `<div class="dash-bar-row">
-            <div class="dash-bar-label">${s}</div>
+            <div class="dash-bar-label">${STATUS_LABELS[s] || s}</div>
             <div class="dash-bar-track"><div class="dash-bar-fill" style="width:${pct}%;background:${color};"></div></div>
             <div class="dash-bar-val" style="color:${color};">${cnt}</div>
             <div class="dash-bar-cur">${total ? ((cnt/total)*100).toFixed(0) : 0}%</div>
@@ -6801,7 +6926,7 @@
         aprovadas.forEach(r => {
           const d = new Date(r.created_at);
           const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-          monthMap[key] = (monthMap[key] || 0) + (parseFloat(r.valor_mensal) || 0);
+          monthMap[key] = (monthMap[key] || 0) + (parseFloat(r.valor_total) || 0);
         });
         const monthKeys = Object.keys(monthMap).sort().slice(-12);
         const maxMon = Math.max(...monthKeys.map(k => monthMap[k]), 1);
@@ -6833,12 +6958,12 @@
         // Ranking de emissores
         const emissorMap = {};
         all.forEach(r => {
-          const nome = r.perfis_usuario?.nome || 'Desconhecido';
+          const nome = r.nome_emissor || 'Desconhecido';
           if (!emissorMap[nome]) emissorMap[nome] = { total: 0, aprovadas: 0, receita: 0 };
           emissorMap[nome].total++;
-          if (r.status === 'Aprovada') {
+          if (r.status === 'aprovada') {
             emissorMap[nome].aprovadas++;
-            emissorMap[nome].receita += parseFloat(r.valor_mensal) || 0;
+            emissorMap[nome].receita += parseFloat(r.valor_total) || 0;
           }
         });
         const emissores = Object.entries(emissorMap).sort((a, b) => b[1].receita - a[1].receita);
@@ -6867,6 +6992,16 @@
       };
 
     })(); // end authModule
+    </script>
+
+    <!-- ── PWA: registro do Service Worker (instalável no celular) ── -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('service-worker.js')
+            .catch(err => console.warn('SW não registrado:', err));
+        });
+      }
     </script>
 
 </body>
