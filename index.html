@@ -6216,8 +6216,9 @@
 
         // Check if any users exist → show first-access link if none
         try {
-          const { count } = await _db.from('perfis_usuario').select('id', { count: 'exact', head: true });
-          if (count === 0) {
+          // Sem sessão a leitura de perfis é negada por RLS; a função RPC devolve apenas um booleano.
+          const { data: semPerfis } = await _db.rpc('crm_sem_perfis');
+          if (semPerfis === true) {
             const el = document.getElementById('primeiro-acesso-link');
             if (el) el.style.display = 'block';
           }
@@ -6332,7 +6333,12 @@
         btn.disabled = true; btn.textContent = 'Criando...';
         errEl.textContent = '';
 
-        const { data, error } = await _db.auth.signUp({ email, password: senha });
+        // Cliente temporário, sem persistir sessão: o cadastro não troca o login do administrador,
+        // e o perfil é gravado com a sessão do admin (única autorizada a criar perfis).
+        const _tmp = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'crm-signup-tmp' }
+        });
+        const { data, error } = await _tmp.auth.signUp({ email, password: senha });
 
         if (error) {
           errEl.textContent = 'Erro: ' + error.message;
@@ -6709,8 +6715,8 @@
         if (senha.length < 6) { errEl.textContent = 'Senha deve ter pelo menos 6 caracteres.'; return; }
 
         // Only allow if no users exist
-        const { count } = await _db.from('perfis_usuario').select('id', { count: 'exact', head: true });
-        if (count > 0) { errEl.textContent = 'Já existe um administrador. Solicite acesso a ele.'; return; }
+        const { data: semPerfis } = await _db.rpc('crm_sem_perfis');
+        if (semPerfis !== true) { errEl.textContent = 'Já existe um administrador. Solicite acesso a ele.'; return; }
 
         errEl.textContent = 'Criando conta...';
         errEl.style.color = '#6B7280';
